@@ -1,8 +1,7 @@
 package org.example.proyectoso;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import org.example.proyectoso.models.Proceso;
-
 
 public class FilaEstadoProcesos {
 
@@ -100,37 +99,5 @@ public class FilaEstadoProcesos {
     @Override
     public int hashCode() {
         return java.util.Objects.hash(getNuevo(), getListo(), getEspera(), getTerminado());
-    }
-
-
-    
-    private static String formatearProceso(Proceso proceso) {
-        if (proceso == null) {
-            return "";
-        }
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("P").append(proceso.getId());
-
-        
-        switch (proceso.getEstado()) {
-            case NUEVO:
-                sb.append(" (").append(proceso.getTamanoMemoria()).append("MB)");
-                break;
-            case LISTO:
-                sb.append(" (").append(proceso.getTiempoRestante()).append("ms)");
-                break;
-            case EJECUTANDO:
-                sb.append(" [EXEC] (").append(proceso.getTiempoRestante()).append("ms)");
-                break;
-            case ESPERANDO:
-                sb.append(" (I/O)");
-                break;
-            case TERMINADO:
-                sb.append(" ✓");
-                break;
-        }
-
-        return sb.toString();
     }
 }

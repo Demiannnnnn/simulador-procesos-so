@@ -69,18 +69,6 @@ public class ManejoProcesos {
     }
 
     
-
-
-    
-    private void finalizarOperacion() {
-        activo = false;
-        tiempoTotalOperacion = System.currentTimeMillis() - tiempoInicioOperacion;
-
-        System.out.println("🏁 Operación finalizada en " + tiempoTotalOperacion + "ms");
-        System.out.println("📊 Procesos completados: " + procesosCompletadosCount + "/" + procesosTotales);
-    }
-
-    
     public String getEstadisticas() {
         synchronized (lock) {
             StringBuilder stats = new StringBuilder();
