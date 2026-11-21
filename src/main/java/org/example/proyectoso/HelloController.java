@@ -36,11 +36,7 @@ public class HelloController implements Initializable {
     @FXML
     private TextField txtTime;
     @FXML
-    private Label lblQuantum;
-    @FXML
-    private Label lblTime;
-    @FXML
-    private Button btnStart, btnPause, btnStop, btnRetry, btnStats, btnAdd, btnRemove;
+    private Button btnStart, btnPause, btnStop, btnRetry, btnAdd, btnRemove;
 
     @FXML
     private TableView<Proceso> tablaProcesos;
@@ -174,7 +170,6 @@ public class HelloController implements Initializable {
         crearProcesosPredefinidos();
 
         generarGanttVacio();
-        poblarMemorias();
         poblarMemorias();
         inicializarTablaColas(); 
 
@@ -855,9 +850,6 @@ public class HelloController implements Initializable {
 
         corriendo = true;
         pausado = false;
-        tiempoActual = 0;
-
-
         tiempoActual = 0;
 
 
